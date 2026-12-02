@@ -47,6 +47,7 @@ public class InterfaceUnpacker {
             case LineComponent c -> unpackLine(lines, c);
             case ButtonComponent c -> unpackButton(lines, c);
             case PanelComponent c -> unpackPanel(lines, c);
+            case GroupBoxComponent c -> unpackGroupBox(lines, c);
             case CheckComponent c -> unpackCheck(lines, c);
             case InputComponent c -> unpackInput(lines, c);
             case GridComponent c -> unpackGrid(lines, c);
@@ -424,6 +425,20 @@ public class InterfaceUnpacker {
         if (component.colour != 0xffffff) lines.add("colour=" + Unpacker.formatColour(component.colour)); // if_setcolour
         unpackSpritePart("sprite.", lines, component.sprite); // todo
         unpackTextPart("text.", lines, component.text); // todo
+    }
+
+    private static void unpackGroupBox(ArrayList<String> lines, GroupBoxComponent component) {
+        if (component.scrollwidth != 0) lines.add("scrollwidth=" + component.scrollwidth); // if_setscrollsize
+        if (component.scrollheight != 0) lines.add("scrollheight=" + component.scrollheight); // if_setscrollsize
+        lines.add("unknown1=" + component.unknown1);
+        lines.add("unknown2=" + component.unknown2[0] + "," + component.unknown2[1] + "," + component.unknown2[2] + "," + component.unknown2[3]);
+        lines.add("unknown3=" + component.unknown3);
+        lines.add("unknown4=" + component.unknown4[0] + "," + component.unknown4[1] + "," + component.unknown4[2] + "," + component.unknown4[3]);
+        if (component.trans != 0) lines.add("trans=" + component.trans); // if_settrans
+        if (component.colour != 0xffffff) lines.add("colour=" + Unpacker.formatColour(component.colour)); // if_setcolour
+        unpackTextPart("text.", lines, component.text);
+        unpackSpritePart("sprite1.", lines, component.sprite1);
+        unpackSpritePart("sprite2.", lines, component.sprite2);
     }
 
     private static void unpackPanel(ArrayList<String> lines, PanelComponent component) {
