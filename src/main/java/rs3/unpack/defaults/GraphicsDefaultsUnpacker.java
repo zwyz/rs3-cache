@@ -123,6 +123,20 @@ public class GraphicsDefaultsUnpacker {
             case 28 -> lines.add("objstackcolourquadrillions=" + Unpacker.formatColour(packet.g4s())); // 216 GetObjStackColourQuadrillions
             case 29 -> lines.add("wiki=" + Unpacker.format(Type.GRAPHIC, packet.g4s()) + "," + Unpacker.format(Type.CURSOR, packet.g4s())); // icon and cursor used for "Wiki" menu action
 
+            case 30 -> {
+                var minimenu = Unpacker.format(Type.FONTMETRICS, packet.gSmart2or4null());
+                var chat = Unpacker.format(Type.FONTMETRICS, packet.gSmart2or4null());
+                var hitmark = Unpacker.format(Type.FONTMETRICS, packet.gSmart2or4null());
+                var textcoord = Unpacker.format(Type.FONTMETRICS, packet.gSmart2or4null());
+                var objstackcount = Unpacker.format(Type.FONTMETRICS, packet.gSmart2or4null());
+                var unknown = Unpacker.format(Type.FONTMETRICS, packet.gSmart2or4null());
+                var debugoverlay = Unpacker.format(Type.FONTMETRICS, packet.gSmart2or4null());
+                var console = Unpacker.format(Type.FONTMETRICS, packet.gSmart2or4null());
+                var worldmap = Unpacker.format(Type.FONTMETRICS, packet.gSmart2or4null());
+
+                lines.add("fonts=" + minimenu + "," + chat + "," + hitmark + "," + textcoord + "," + objstackcount + "," + unknown + "," + debugoverlay + "," + console + "," + worldmap);
+            }
+
             default -> throw new IllegalStateException("unknown opcode");
         }
     }

@@ -62,3 +62,9 @@
 [command,login_accountappeal](string $x1)(int)
 [command,logout_getreason]()(int)
 [command,unknown_command_42]()(boolean)
+[command,login_characters_count]()(int)
+[command,login_characters_status]()(int)
+[command,login_characters_request]
+[command,login_characters_getdetails](int $slot)(string,string,boolean)
+[command,login_characters_setactive](int $slot)
+[command,lobby_enterlobby_character](string $x1,boolean $x2)

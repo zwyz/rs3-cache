@@ -640,7 +640,7 @@
 [command,if_gettop]()(toplevelinterface)
 [command,cc_setopkey](int $x1,key $x2,int $x3,key $x4,int $x5,key $x6,int $x7,key $x8,int $x9,key $x10,int $x11)
 [command,if_setopkey](int $x1,key $x2,int $x3,component $x4)
-[command,cc_list_addentry](int $x1,string $x2,int $x3)(int)
+[command,cc_list_addentry](int $x1,string $x2,graphic $x3)(int)
 [command,if_list_addentry](int $x1,string $x2,component $x3)(int)
 [command,if_unfocus]
 [command,if_getfocused]()(boolean)
@@ -670,6 +670,8 @@
 [command,cc_setclickmask](boolean $x1)
 [command,if_graphic_setgraphic](graphic $x1,int $x2,component $x3)
 [command,cc_graphic_setgraphic](graphic $x1,int $x2)
+[command,if_graphic_setplugingraphic](int $plugin,string $name,int $x3,component $x4)(boolean)
+[command,cc_graphic_setplugingraphic](int $plugin,string $name,int $x3)(boolean)
 [command,if_graphic_getgraphic](int $x1,component $x2)(graphic)
 [command,cc_graphic_getgraphic](int $x1)(graphic)
 [command,if_graphic_setflip](boolean $x1,boolean $x2,int $x3,component $x4)
